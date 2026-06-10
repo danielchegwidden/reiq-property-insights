@@ -1,0 +1,25 @@
+resources:
+  apps:
+    reiq_property_insights:
+      name: reiq-property-insights
+      description: "REIQ Property Insights — member analytics portal for Queensland real estate agents and agencies"
+      source_code_path: ../../app
+      resources:
+        - name: sql-warehouse
+          description: "SQL warehouse for Unity Catalog analytics queries"
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+      config:
+        env:
+          - name: CATALOG
+            value: ${var.catalog}
+          - name: SCHEMA
+            value: ${var.schema}
+          - name: LAKEBASE_HOST
+            value: ${var.lakebase_host}
+          - name: LAKEBASE_DATABASE
+            value: ${var.lakebase_database}
+      permissions:
+        - level: CAN_USE
+          group_name: users

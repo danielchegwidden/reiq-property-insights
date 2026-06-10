@@ -1,0 +1,42 @@
+resources:
+  pipelines:
+    reiq_pipeline:
+      name: reiq-pipeline-${bundle.target}
+      channel: CURRENT
+      serverless: true
+      continuous: false
+      catalog: ${var.catalog}
+      target: ${var.schema}_gold
+      libraries:
+        # Bronze — reads from Delta tables written by data generation
+        - notebook:
+            path: ../../src/pipelines/bronze/ingest_listings.py
+        - notebook:
+            path: ../../src/pipelines/bronze/ingest_transactions.py
+        - notebook:
+            path: ../../src/pipelines/bronze/ingest_appraisals.py
+        - notebook:
+            path: ../../src/pipelines/bronze/ingest_agents.py
+        - notebook:
+            path: ../../src/pipelines/bronze/ingest_agencies.py
+        # Silver — reads from bronze DLT tables above via dlt.read()
+        - notebook:
+            path: ../../src/pipelines/silver/cleanse_agents.py
+        - notebook:
+            path: ../../src/pipelines/silver/cleanse_properties.py
+        - notebook:
+            path: ../../src/pipelines/silver/build_metrics.py
+        # Gold — aggregates from silver DLT tables above via dlt.read()
+        - notebook:
+            path: ../../src/pipelines/gold/market_aggregates.py
+        - notebook:
+            path: ../../src/pipelines/gold/agent_benchmarks.py
+        - notebook:
+            path: ../../src/pipelines/gold/agency_benchmarks.py
+        - notebook:
+            path: ../../src/pipelines/gold/buyer_origins.py
+        - notebook:
+            path: ../../src/pipelines/gold/appraisal_trends.py
+      configuration:
+        catalog: ${var.catalog}
+        schema: ${var.deployed_schema}

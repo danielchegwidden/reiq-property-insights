@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    demo_reset:
+      name: reiq-02-demo-reset-${bundle.target}
+      tasks:
+        - task_key: generate_data
+          spark_python_task:
+            python_file: ../../src/data_generation/main.py
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+              - "--schema"
+              - "${var.deployed_schema}"
+              - "--reset"
+          environment_key: default
+        - task_key: run_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.reiq_pipeline.id}
+            full_refresh: true
+          depends_on:
+            - task_key: generate_data
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies:
+              - faker
+              - pandas
+      tags:
+        project: reiq-property-insights

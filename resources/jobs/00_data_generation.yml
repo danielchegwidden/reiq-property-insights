@@ -1,0 +1,23 @@
+resources:
+  jobs:
+    data_generation:
+      name: reiq-00-data-generation-${bundle.target}
+      tasks:
+        - task_key: generate_synthetic_data
+          spark_python_task:
+            python_file: ../../src/data_generation/main.py
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+              - "--schema"
+              - "${var.deployed_schema}"
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+            dependencies:
+              - faker
+              - pandas
+      tags:
+        project: reiq-property-insights

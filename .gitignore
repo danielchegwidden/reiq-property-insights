@@ -1,0 +1,22 @@
+# App secrets
+app/app.yaml
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+
+# Node
+node_modules/
+app/frontend/dist/
+
+# DABs state
+.databricks/
+
+# macOS
+.DS_Store

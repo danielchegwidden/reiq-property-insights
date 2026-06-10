@@ -1,0 +1,21 @@
+resources:
+  schemas:
+    bronze:
+      name: ${var.schema}_bronze
+      catalog_name: ${var.catalog}
+      comment: "Raw REIQ form data — append-only, Auto Loader ingested"
+    silver:
+      name: ${var.schema}_silver
+      catalog_name: ${var.catalog}
+      comment: "Cleansed and enriched REIQ data with price delta metrics computed"
+    gold:
+      name: ${var.schema}_gold
+      catalog_name: ${var.catalog}
+      comment: "Analytics-ready aggregates for agent/agency benchmarking and market insights"
+  volumes:
+    raw_data:
+      name: raw
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.bronze.name}
+      volume_type: MANAGED
+      comment: "Landing zone for raw REIQ form data files"

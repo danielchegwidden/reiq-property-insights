@@ -1,0 +1,55 @@
+bundle:
+  name: reiq-property-insights
+
+sync:
+  include:
+    - "app/app.yaml"
+    - "app/frontend/dist/**"
+
+include:
+  - resources/catalog.yml
+  - resources/pipelines/*.yml
+  - resources/jobs/*.yml
+  - resources/apps/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog name
+    default: reiq_demo_catalog
+  schema:
+    description: Analytics schema prefix (used for UC resource names — DABs adds dev prefix in dev mode)
+    default: reiq_property_insights
+  deployed_schema:
+    description: Actual schema prefix used at runtime (data gen + app). Matches what DABs deploys.
+    default: reiq_property_insights
+  warehouse_id:
+    description: SQL Warehouse ID for app queries
+    default: ""
+  lakebase_host:
+    description: Lakebase PostgreSQL host
+    default: ""
+  lakebase_database:
+    description: Lakebase database name
+    default: reiq_app
+  node_type_id:
+    description: Cluster node type for jobs
+    default: i3.xlarge
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://fevm-dc-demo-workspace-01.cloud.databricks.com
+    variables:
+      catalog: dc_demo_workspace_01_catalog
+      schema: reiq_property_insights
+      deployed_schema: dev_daniel_chegwidden_reiq_property_insights
+      warehouse_id: b26cdcadabc31322
+
+  prod:
+    mode: production
+    variables:
+      catalog: reiq_catalog
+      schema: reiq_property_insights
+      deployed_schema: reiq_property_insights

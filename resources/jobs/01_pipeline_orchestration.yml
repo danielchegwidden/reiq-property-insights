@@ -1,0 +1,10 @@
+resources:
+  jobs:
+    pipeline_orchestration:
+      name: reiq-01-pipeline-orchestration-${bundle.target}
+      tasks:
+        - task_key: run_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.reiq_pipeline.id}
+      tags:
+        project: reiq-property-insights
